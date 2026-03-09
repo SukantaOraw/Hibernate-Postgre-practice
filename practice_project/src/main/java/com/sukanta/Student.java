@@ -3,6 +3,7 @@ package com.sukanta;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -20,6 +21,7 @@ public class Student {
     private String sDept;
 
     @OneToOne
+    @JoinColumn(name = "laptop")
     private Laptop laptop;
 
     public Laptop getLaptop() {
@@ -47,11 +49,10 @@ public class Student {
     public void setsDept(String sDept) {
         this.sDept = sDept;
     }
-    
 
     @Override
     public String toString() {
-        return "Student [sId=" + sId + ", sName=" + sName + ", sDept=" + sDept + "]";
+        return "Student [sId=" + sId + ", sName=" + sName + ", sDept=" + sDept + ", laptop=" + laptop + "]";
     }
 
 }

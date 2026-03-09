@@ -2,7 +2,7 @@ package com.sukanta;
 
 import org.hibernate.Session;
 // import org.hibernate.SessionFactory;
-// import org.hibernate.Transaction;
+import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 
 /**
@@ -29,61 +29,42 @@ public class App {
                 .buildSessionFactory()
                 .openSession();
 
-        // 1.For data writing to db
-        // Student s1 = new Student();
-        // s1.setsId(407);
-        // s1.setsName("Bapi");
-        // s1.setsDept("BBA");
+        // 5.One-to-one mapping
+        
+        Transaction transaction = session.beginTransaction();
 
-        // Transaction transaction = session.beginTransaction();
-        // session.persist(s1);
-        // transaction.commit();
+        // create laptop
+        Laptop laptop = new Laptop();
+        laptop.setLid(1);
+        laptop.setName("Lenovo");
+        laptop.setModel("ThinkPad T14");
+        laptop.setRam(16);
 
-        // 2.For fetching data
-        // Student s2 = new Student();
-        // s2 = session.find(Student.class, 42);
-        // System.out.println(s2.getsName());
+        // save laptop
+        session.persist(laptop);
 
-        // 3.Update data
-        // Transaction transaction = session.beginTransaction();
-        // Student s3 = new Student();
-        // s3 = session.find(Student.class, 407);
-        // s3.setsDept("CSE");
-        // session.merge(s3);
-        // transaction.commit();
+        // create student
+        Student student = new Student();
+        student.setsId(54);
+        student.setsName("Arindam");
+        student.setsDept("CSE");
 
-        // 4.Delete data
-        // Transaction transaction = session.beginTransaction();
-        // Student s3 = new Student();
-        // s3 = session.find(Student.class, 407);
-        // session.remove(s3);
-        // transaction.commit();
+        // assign laptop
+        student.setLaptop(laptop);
 
-        // Transaction transaction = session.beginTransaction();
+        // save student
+        session.persist(student);
 
-        // // create laptop
-        // Laptop laptop = new Laptop();
-        // laptop.setLid(1);
-        // laptop.setName("Lenovo");
-        // laptop.setModel("ThinkPad T14");
-        // laptop.setRam(16);
+        transaction.commit();
 
-        // // save laptop
-        // session.persist(laptop);
+        // 6.Fetch data form two tables using the foreign key concept
 
-        // // create student
-        // Student student = new Student();
-        // student.setsId(101);
-        // student.setsName("Sukanta");
-        // student.setsDept("CSE");
+        Student joinStudent = new Student();
+        joinStudent = session.find(Student.class, 54);
 
-        // // assign laptop
-        // student.setLaptop(laptop);
-
-        // // save student
-        // session.persist(student);
-
-        // transaction.commit();
+        System.out.println(joinStudent.toString());
+        // Output
+        // Student [sId=54, sName=Arindam, sDept=CSE, laptop=Laptop [lid=1, name=Lenovo, model=ThinkPad T14, ram=16]]
 
         session.close();
     }
