@@ -1,25 +1,16 @@
 package com.sukanta;
 
+import java.util.Arrays;
+
 import org.hibernate.Session;
 // import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 
-/**
- * Hello world!
- *
- */
 public class App {
     public static void main(String[] args) {
 
         System.out.println("Starting Session ...");
-
-        // Configuration cfg = new Configuration();
-        // cfg.addAnnotatedClass(com.sukanta.Student.class);
-        // cfg.configure();
-
-        // SessionFactory sf = cfg.buildSessionFactory();
-        // Session session = sf.openSession();
 
         // Build this only once
         Session session = new Configuration()
@@ -29,42 +20,54 @@ public class App {
                 .buildSessionFactory()
                 .openSession();
 
-        // 5.One-to-one mapping
+        // 7.One-to-many mapping
         
         Transaction transaction = session.beginTransaction();
 
         // create laptop
-        Laptop laptop = new Laptop();
-        laptop.setLid(1);
-        laptop.setName("Lenovo");
-        laptop.setModel("ThinkPad T14");
-        laptop.setRam(16);
+        Laptop laptop1 = new Laptop();
+        laptop1.setLid(2);
+        laptop1.setName("Asus");
+        laptop1.setModel("Strix");
+        laptop1.setRam(8);
 
-        // save laptop
-        session.persist(laptop);
+        Laptop laptop2 = new Laptop();
+        laptop2.setLid(3);
+        laptop2.setName("Dell");
+        laptop2.setModel("G15");
+        laptop2.setRam(32);
 
         // create student
         Student student = new Student();
-        student.setsId(54);
-        student.setsName("Arindam");
-        student.setsDept("CSE");
+        student.setsId(25);
+        student.setsName("Atanu");
+        student.setsDept("CSE-AIML");
 
         // assign laptop
-        student.setLaptop(laptop);
+        student.setLaptops(Arrays.asList(laptop1, laptop2));
+        
+        // IMPORTANT
+        laptop1.setStudent(student);
+        laptop2.setStudent(student);
 
+        // Save the laptop
+        session.persist(laptop1);
+        // Save the laptop
+        session.persist(laptop2);
         // save student
         session.persist(student);
 
         transaction.commit();
 
-        // 6.Fetch data form two tables using the foreign key concept
-
+        // Fetch data form the two tables using the foreign key concept
         Student joinStudent = new Student();
-        joinStudent = session.find(Student.class, 54);
+        joinStudent = session.find(Student.class, 25);
 
         System.out.println(joinStudent.toString());
         // Output
-        // Student [sId=54, sName=Arindam, sDept=CSE, laptop=Laptop [lid=1, name=Lenovo, model=ThinkPad T14, ram=16]]
+        // Student [sId=25, sName=Atanu, sDept=CSE-AIML, laptop=[Laptop [lid=2,
+        // name=Asus, model=Strix, ram=8], Laptop [lid=3, name=Dell, model=G15,
+        // ram=32]]]
 
         session.close();
     }

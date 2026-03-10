@@ -23,7 +23,8 @@
         <!-- Show SQL -->
         <property name="hibernate.show_sql">true</property>
 
-        <!-- Auto schema update -->
+        <!-- Auto schema update // ! Not recommended in production -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
 
         <!-- Entity class -->
         <mapping class="com.sukanta.Student"/>

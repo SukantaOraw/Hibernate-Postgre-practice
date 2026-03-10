@@ -1,10 +1,13 @@
 package com.sukanta;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
+// import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+// import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -20,16 +23,10 @@ public class Student {
     @Column(name = "sdept")
     private String sDept;
 
-    @OneToOne
-    @JoinColumn(name = "laptop")
-    private Laptop laptop;
+    // 7.One-to-many mapping
+    @OneToMany(mappedBy = "student")
+    private List<Laptop> laptops;
 
-    public Laptop getLaptop() {
-        return laptop;
-    }
-    public void setLaptop(Laptop laptop) {
-        this.laptop = laptop;
-    }
     public Integer getsId() {
         return sId;
     }
@@ -52,7 +49,13 @@ public class Student {
 
     @Override
     public String toString() {
-        return "Student [sId=" + sId + ", sName=" + sName + ", sDept=" + sDept + ", laptop=" + laptop + "]";
+        return "Student [sId=" + sId + ", sName=" + sName + ", sDept=" + sDept + ", laptop=" + laptops + "]";
+    }
+    public List<Laptop> getLaptops() {
+        return laptops;
+    }
+    public void setLaptops(List<Laptop> laptops) {
+        this.laptops = laptops;
     }
 
 }
