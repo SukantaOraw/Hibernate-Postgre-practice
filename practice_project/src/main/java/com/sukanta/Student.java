@@ -1,12 +1,18 @@
 package com.sukanta;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 // import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
+// import jakarta.persistence.OneToMany;
 // import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -16,6 +22,7 @@ import jakarta.persistence.Table;
 public class Student {
     
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="sid")
     private Integer sId;
     @Column(name = "sname")
@@ -23,9 +30,26 @@ public class Student {
     @Column(name = "sdept")
     private String sDept;
 
-    // 7.One-to-many mapping
-    @OneToMany(mappedBy = "student")
-    private List<Laptop> laptops;
+    // 9.many-to-many mapping (Owning Side)
+    @ManyToMany
+    @JoinTable(
+        name = "student_laptop",
+        joinColumns = @JoinColumn(name = "sid"),
+        inverseJoinColumns = @JoinColumn(name = "lid")                
+    )
+    private List<Laptop> laptops = new ArrayList<>();
+
+    // HELPER METHOD
+    public void addLaptop(Laptop laptop) {
+        laptops.add(laptop);
+        laptop.getStudents().add(this);
+    }
+
+    // HELPER METHOD
+    public void removeLaptop(Laptop laptop) {
+        laptops.remove(laptop);
+        laptop.getStudents().remove(this);
+    }
 
     public Integer getsId() {
         return sId;
@@ -49,8 +73,9 @@ public class Student {
 
     @Override
     public String toString() {
-        return "Student [sId=" + sId + ", sName=" + sName + ", sDept=" + sDept + ", laptop=" + laptops + "]";
+        return "Student [sId=" + sId + ", sName=" + sName + ", sDept=" + sDept + ", laptops=" + laptops + "]";
     }
+
     public List<Laptop> getLaptops() {
         return laptops;
     }

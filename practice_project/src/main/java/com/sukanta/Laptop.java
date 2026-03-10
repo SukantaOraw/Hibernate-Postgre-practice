@@ -1,9 +1,15 @@
 package com.sukanta;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+// import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+// import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -11,22 +17,16 @@ import jakarta.persistence.Table;
 public class Laptop {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int lid;
     private String name;
     private String model;
     private int ram;
 
-    // 8.Many-to-one mapping
-    @ManyToOne
-    @JoinColumn(name = "sid")
-    private Student student;
+    // 9.many-to-many mapping
+    @ManyToMany(mappedBy = "laptops")
+    private List<Student> students = new ArrayList<>();
 
-    public Student getStudent() {
-        return student;
-    }
-    public void setStudent(Student student) {
-        this.student = student;
-    }
     public int getLid() {
         return lid;
     }
@@ -55,6 +55,14 @@ public class Laptop {
 
     @Override
     public String toString() {
-        return "Laptop [lid=" + lid + ", name=" + name + ", model=" + model + ", ram=" + ram + "]";
+        return "Laptop [lid=" + lid + ", name=" + name + ", model=" + model + ", ram=" + ram + ", students=" + students
+                + "]";
+    }
+
+    public List<Student> getStudents() {
+        return students;
+    }
+    public void setStudents(List<Student> student) {
+        this.students = student;
     }
 }
